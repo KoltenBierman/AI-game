@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake - Retro Arcade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .game-area {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        #snake-game {
+            border: 4px solid var(--accent-color);
+            background: #111;
+        }
+        
+        .game-info {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            width: 200px;
+        }
+        
+        .score-display {
+            font-size: 1.2rem;
+            margin: 15px 0;
+            color: var(--accent-color);
+        }
+        
+        .high-score {
+            color: #4CAF50;
+            margin-top: 10px;
+            font-size: 1rem;
+        }
+        
+        .controls-info {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #bdc3c7;
+        }
+        
+        .back-button {
+            display: block;
+            text-align: center;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background: var(--accent-color);
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            width: fit-content;
+        }
+        
+        .back-button:hover {
+            background: #f39c12;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Snake</h1>
+            <p>Use arrow keys to control the snake. Eat the food to grow!</p>
+        </header>
+        
+        <div class="game-area">
+            <canvas id="snake-game" width="400" height="400"></canvas>
+            
+            <div class="game-info">
+                <h3>Score</h3>
+                <div class="score-display">
+                    <div>Score: <span id="score">0</span></div>
+                    <div class="high-score">High: <span id="high-score">0</span></div>
+                </div>
+                
+                <div class="controls-info">
+                    <p>Controls:</p>
+                    <p>↑ ← ↓ → : Move</p>
+                    <p>P : Pause</p>
+                    <p>R : Restart</p>
+                </div>
+                
+                <button id="startBtn" class="btn">Start Game</button>
+                <button id="pauseBtn" class="btn" disabled>Pause</button>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <a href="index.html" class="back-button">Back to Menu</a>
+        </div>
+    </div>
+    
+    <div class="game-over">
+        <h2>Game Over!</h2>
+        <p>Your Score: <span id="finalScore">0</span></p>
+        <button id="restartBtn" class="btn">Play Again</button>
+    </div>
+    
+    <script src="js/snake.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solitaire - Retro Arcade</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .game-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .score-display {
+            background: var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin: 10px 0;
+        }
+        
+        .game-board {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .stock-waste {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .stock, .waste {
+            width: 120px;
+            height: 168px;
+            border: 2px dashed #555;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .stock:hover, .waste:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .foundations {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .foundation {
+            width: 100px;
+            height: 140px;
+            border: 2px solid #444;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .foundation-suit {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+        
+        .tableau {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .pile {
+            min-width: 100px;
+            min-height: 140px;
+            border: 2px dashed #555;
+            border-radius: 8px;
+            padding: 10px 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .card {
+            width: 90px;
+            height: 126px;
+            background: #fff;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+        
+        .card.red {
+            color: #d63031;
+        }
+        
+        .card.black {
+            color: #2d3436;
+        }
+        
+        .card.hidden {
+            background: #3498db;
+            color: transparent;
+            border: 2px solid #2980b9;
+        }
+        
+        .card.hidden .card-value,
+        .card.hidden .card-suit {
+            display: none;
+        }
+        
+        .card-value {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        .card-suit {
+            font-size: 2rem;
+        }
+        
+        .card-value.bottom {
+            top: auto;
+            left: auto;
+            bottom: 5px;
+            right: 5px;
+            transform: rotate(180deg);
+        }
+        
+        .controls {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .back-button {
+            display: inline-block;
+            text-align: center;
+            margin: 10px;
+            padding: 10px 20px;
+            background: var(--accent-color);
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .back-button:hover {
+            background: #f39c12;
+            transform: translateY(-2px);
+        }
+        
+        .game-over {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .game-over h2 {
+            color: var(--accent-color);
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 #000;
+        }
+        
+        @media (max-width: 900px) {
+            .tableau {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .pile {
+                min-height: 50px;
+                width: 90%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 10px;
+            }
+            
+            .card {
+                margin: 0 -30px;
+            }
+            
+            .card:first-child {
+                margin-left: 0;
+            }
+            
+            .card:last-child {
+                margin-right: 0;
+            }
+            
+            .card:hover {
+                transform: translateX(5px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🃏 Solitaire</h1>
+            <p>Classic card game of skill and patience</p>
+        </header>
+        
+        <div class="game-container">
+            <div class="game-header">
+                <div class="score-display">
+                    Score: <span id="score">0</span> | Moves: <span id="moves">0</span>
+                </div>
+                <div>
+                    <button id="newGameBtn" class="back-button">New Game</button>
+                    <button id="undoBtn" class="back-button" disabled>Undo</button>
+                </div>
+            </div>
+            
+            <div class="game-board">
+                <div class="stock-waste">
+                    <div class="stock" id="stock">
+                        <div class="card hidden"></div>
+                    </div>
+                    <div class="waste" id="waste"></div>
+                    <div class="foundations" id="foundations">
+                        <div class="foundation" data-suit="hearts">
+                            <div class="foundation-suit">♥</div>
+                        </div>
+                        <div class="foundation" data-suit="diamonds">
+                            <div class="foundation-suit">♦</div>
+                        </div>
+                        <div class="foundation" data-suit="clubs">
+                            <div class="foundation-suit">♣</div>
+                        </div>
+                        <div class="foundation" data-suit="spades">
+                            <div class="foundation-suit">♠</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tableau" id="tableau">
+                    <div class="pile" data-pile="1"></div>
+                    <div class="pile" data-pile="2"></div>
+                    <div class="pile" data-pile="3"></div>
+                    <div class="pile" data-pile="4"></div>
+                    <div class="pile" data-pile="5"></div>
+                    <div class="pile" data-pile="6"></div>
+                    <div class="pile" data-pile="7"></div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <a href="index.html" class="back-button">Back to Menu</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="game-over" id="gameOver">
+        <h2>Game Won!</h2>
+        <p>Congratulations! You've won the game!</p>
+        <p>Final Score: <span id="finalScore">0</span></p>
+        <p>Total Moves: <span id="finalMoves">0</span></p>
+        <button id="playAgainBtn" class="back-button">Play Again</button>
+    </div>
+    
+    <script src="js/solitaire.js"></script>
+</body>
+</html>
